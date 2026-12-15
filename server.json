@@ -1,0 +1,26 @@
+﻿{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.klamingo/api",
+  "title": "Klamingo Financial & Macro Intelligence",
+  "description": "Dual-time (?as_of=) U.S. Treasury, BLS macro, Fed FOMC policy, EIA energy, CFTC COT, and SEC 8-K structured events with SHA-256 provenance.",
+  "websiteUrl": "https://api.klamingo.dev",
+  "repository": {
+    "url": "https://github.com/deepg16/klamingo-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.klamingo.dev/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer API key (free Sandbox key at https://api.klamingo.dev/#sandbox)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
