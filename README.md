@@ -43,9 +43,9 @@ Hosted **Streamable HTTP MCP server** and REST API for point-in-time (?as_of=) U
 - **SEC EDGAR:** Structured Form 8-K & 8-K/A Event Stream
 - **Energy & Positioning:** EIA Weekly Crude & NatGas Storage + CFTC Disaggregated Managed Money Net COT
 
-## Official SDKs v0.3.0
+## Official SDKs v0.3.1
 
-Use `pip install klamingo` or `npm install @klamingo/sdk`. Source code and examples: https://github.com/deepg16/klamingo-sdk.
+Use `pip install klamingo` or `npm install @klamingo/sdk`. Source code and examples: https://github.com/klamingo-dev/klamingo-sdk.
 
 ## Support
 Questions or dataset requests: support@klamingo.dev
