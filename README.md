@@ -135,8 +135,11 @@ klamingo_mcp = MCPServerStreamableHttp(
 
 - **Catalog:** `25` numerical series across `10` primary U.S. federal and SEC sources, plus SEC Form 8-K and Federal Reserve Board/FOMC event feeds.
 - **Explicit `time_mode`:** Always pass explicit `time_mode="source_known"` or `time_mode="platform_known"` when supplying `as_of` or `allow_conservative_bounds=true` (omitting `time_mode` returns a zero-quota validation error).
-- **Strict `source_known` Historical Vintage Archive:** `1/25` series today (`us.bea.nipa.real_gdp_qoq_saar`, backed by official BEA Advance/Second/Third release archives—e.g. Q3 2026: `3.4% -> 4.3% -> 4.3%`, `value_changed=false`).
-- **`platform_known` Coverage:** `25/25` numerical series (full captured history up to `as_of`, including historical backfills tagged `latest_revised_only`).
+- **Strict `source_known` Historical Vintage Archive:** `3/25` series today:
+  - `us.bea.nipa.real_gdp_qoq_saar` (BEA Real GDP, from `2002-03-31`, backed by official BEA Advance/Second/Third release archives—e.g. Q3 2026: `3.4% -> 4.3% -> 4.3%`, `value_changed=false`)
+  - `us.bls.nfp.total_nonfarm_sa` (BLS Total Nonfarm Payrolls, SA, thousands, from `2024-01-31`, backed by official `bls.gov` Employment Situation archives—e.g. Oct 2026: `159,293k` `+165k` → `159,215k` `+144k`)
+  - `us.bls.unemployment.rate_sa` (BLS Civilian Unemployment Rate, SA, percent, from `2024-01-31`, backed by official `bls.gov` Employment Situation archives—e.g. Nov 2026: `4.0%`)
+- **`platform_known` Coverage:** `25/25` numerical series across all `10` primary federal/SEC sources; the remaining `22/25` series stay honestly tagged `latest_revised_only` until their official archive pilots ship.
 - **SEC Form 8-K Polling Cadence:** Polled every **2 minutes** during active weekday hours (`06:00`–`22:00` ET). Source-to-publication and publication-to-availability intervals are reported separately; not execution-grade sub-minute latency.
 
 ---
