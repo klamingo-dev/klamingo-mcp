@@ -1,0 +1,42 @@
+{
+  "name": "@klamingo/mcp",
+  "version": "0.1.0",
+  "description": "Zero-dependency stdio-to-Streamable-HTTP bridge for the hosted Klamingo Financial & Macro MCP server (https://api.klamingo.dev/mcp)",
+  "type": "module",
+  "main": "index.mjs",
+  "bin": {
+    "klamingo-mcp": "./index.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "README.md"
+  ],
+  "scripts": {
+    "start": "node ./index.mjs",
+    "test": "node --test ./test.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "klamingo",
+    "macroeconomics",
+    "sec-edgar",
+    "quantitative-finance",
+    "stdio"
+  ],
+  "author": "Klamingo <hello@klamingo.dev>",
+  "license": "MIT",
+  "homepage": "https://api.klamingo.dev/docs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/klamingo-dev/klamingo-mcp.git",
+    "directory": "stdio-bridge"
+  },
+  "bugs": {
+    "url": "https://github.com/klamingo-dev/klamingo-mcp/issues",
+    "email": "support@klamingo.dev"
+  }
+}

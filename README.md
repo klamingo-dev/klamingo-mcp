@@ -1,15 +1,70 @@
 ﻿# Klamingo API — Financial, Macro & SEC 8-K MCP Server
 
-Hosted **Streamable HTTP MCP server** and REST API for point-in-time (?as_of=) U.S. government macroeconomic data, Treasury liquidity, Federal Reserve policy releases, EIA weekly energy, CFTC COT positioning, and structured SEC Form 8-K events—backed by immutable SHA-256 S3 provenance.
+Hosted **Streamable HTTP MCP server** (`https://api.klamingo.dev/mcp`, Official MCP Registry ID `dev.klamingo/klamingo`) and REST API for dual-time (`?as_of=`) U.S. government macroeconomic data, Treasury/Fed Net Liquidity, Federal Reserve policy releases, EIA weekly energy, CFTC COT positioning, and structured SEC Form 8-K events—backed by immutable SHA-256 S3 provenance.
 
-- **Live Portal & Instant Free Sandbox Key:** https://api.klamingo.dev
-- **Documentation:** https://api.klamingo.dev/docs
-- **MCP Endpoint:** https://api.klamingo.dev/mcp
+- **Live Portal & Instant Free Sandbox Key:** https://api.klamingo.dev/#sandbox (`9` instant calls/month; `100` calls/month after free Email-OTP verification at https://api.klamingo.dev/portal; discovery, `list_datasets`, and validation errors consume `0` calls)
+- **Interactive Docs & Full LLM Manual:** https://api.klamingo.dev/docs · https://api.klamingo.dev/llms-full.txt
+- **Hosted MCP Endpoint:** `https://api.klamingo.dev/mcp` (Streamable HTTP, `7` tools)
+- **Official SDKs (`v0.3.1`):** `pip install "klamingo>=0.3.1"` · `npm install @klamingo/sdk@^0.3.1` ([klamingo-dev/klamingo-sdk](https://github.com/klamingo-dev/klamingo-sdk))
+- **Trading & Agent Starters:** [klamingo-dev/klamingo-trading-starters](https://github.com/klamingo-dev/klamingo-trading-starters)
 
-## Quick Setup (Cursor / Claude Desktop)
+---
 
-1. Get a free Sandbox key at https://api.klamingo.dev/#sandbox with 9 instant calls/month. Verify your email for free at https://api.klamingo.dev/portal to unlock 100 calls/month. Discovery, `list_datasets` and MCP validation errors are unmetered.
-2. Add Klamingo to your MCP config:
+## One-Command & Copy-Paste Client Setup
+
+### 1. Claude Code (CLI)
+
+```bash
+claude mcp add --transport http klamingo https://api.klamingo.dev/mcp \
+  --header "Authorization: Bearer $KLAMINGO_API_KEY"
+```
+
+### 2. Claude Desktop & Claude Custom Connector
+
+**Option A — Remote Streamable HTTP (Claude Custom Connector on web/desktop):**
+- **Name:** `Klamingo`
+- **Remote MCP Server URL:** `https://api.klamingo.dev/mcp`
+- **Authentication Header:** `Authorization: Bearer YOUR_KLAMINGO_API_KEY`
+
+**Option B — Local Stdio Bridge (`claude_desktop_config.json`, works on free Claude Desktop tiers):**
+
+Using `mcp-remote`:
+```json
+{
+  "mcpServers": {
+    "klamingo": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://api.klamingo.dev/mcp",
+        "--header",
+        "Authorization: Bearer ${KLAMINGO_API_KEY}"
+      ],
+      "env": {
+        "KLAMINGO_API_KEY": "YOUR_KLAMINGO_API_KEY"
+      }
+    }
+  }
+}
+```
+
+Or using the zero-dependency local bridge included in [`stdio-bridge/`](stdio-bridge/):
+```json
+{
+  "mcpServers": {
+    "klamingo": {
+      "command": "node",
+      "args": ["/path/to/klamingo-mcp/stdio-bridge/index.mjs"],
+      "env": {
+        "KLAMINGO_API_KEY": "YOUR_KLAMINGO_API_KEY"
+      }
+    }
+  }
+}
+```
+
+### 3. Cursor / Windsurf / Cline (`mcp.json`)
 
 ```json
 {
@@ -24,28 +79,70 @@ Hosted **Streamable HTTP MCP server** and REST API for point-in-time (?as_of=) U
 }
 ```
 
+### 4. Gemini CLI / Antigravity (`settings.json`)
+
+```json
+{
+  "mcpServers": {
+    "klamingo": {
+      "httpUrl": "https://api.klamingo.dev/mcp",
+      "headers": {
+        "Authorization": "Bearer ${KLAMINGO_API_KEY}"
+      }
+    }
+  }
+}
+```
+
+### 5. OpenAI Agents SDK & ChatGPT Remote MCP
+
+- **ChatGPT / Developer Mode Remote MCP URL:** `https://api.klamingo.dev/mcp` (Bearer token: `YOUR_KLAMINGO_API_KEY`)
+- **OpenAI Agents SDK (Python):**
+
+```python
+import os
+from agents import Agent
+from agents.mcp import MCPServerStreamableHttp
+
+klamingo_mcp = MCPServerStreamableHttp(
+    name="klamingo",
+    params={
+        "url": "https://api.klamingo.dev/mcp",
+        "headers": {"Authorization": f"Bearer {os.environ['KLAMINGO_API_KEY']}"},
+    },
+)
+```
+
+*(Raw HTTP JSON-RPC callers must send `Accept: application/json, text/event-stream` on `POST https://api.klamingo.dev/mcp`.)*
+
+---
+
 ## Available MCP Tools (7)
 
 | Tool | Description |
 | :--- | :--- |
-| list_datasets | Lists all 25 normalized series and the available event feeds with coverage metadata. |
-| get_macro_as_of | Dual-time point-in-time query (source_known or platform_known) with source publication and platform visibility cutoffs. |
-| compare_revisions | Inspects append-only historical revisions for any tracked series. |
-| get_sec_8k_events | Structured SEC EDGAR Form 8-K filings by item taxonomy (1.01, 2.02, 4.02, 5.02, 5.07). |
-| get_fed_policy_events | Fed Board and FOMC events with point-in-time filters. |
-| get_commodities_snapshot | Unified WTI or Natural Gas snapshot joining EIA weekly storage + CFTC Managed Money net positioning. |
-| get_net_liquidity_as_of | Fed assets minus TGA and NY Fed ON RRP with component cutoffs and provenance. |
+| `list_datasets` | Unmetered discovery of all `25` normalized series across `10` primary U.S. federal/SEC sources and event feeds with coverage metadata. |
+| `get_macro_as_of` | Dual-time point-in-time query (`time_mode="source_known"` or `"platform_known"`) with source publication and platform visibility cutoffs plus full-history analytics. |
+| `compare_revisions` | Inspects append-only historical revisions and `net_revision_delta` (supports `snapshot_id`, `correction_version`, and `query_policy_version="2026-12-24.v1"`). |
+| `get_sec_8k_events` | Structured SEC EDGAR Form 8-K and 8-K/A filings by item taxonomy (`1.01`, `2.02`, `4.02`, `5.02`, `5.07`), `materiality_tier`, and `market_session`. |
+| `get_fed_policy_events` | Federal Reserve Board and FOMC RSS releases with parsed rate action and vote counts. |
+| `get_commodities_snapshot` | Unified WTI or Natural Gas snapshot joining EIA weekly storage + CFTC Managed Money net positioning (`3Y` COT Index, 3-state completeness, zero-crossing `position_transition`). |
+| `get_net_liquidity_as_of` | U.S. Net Liquidity accounting proxy (`Fed H.4.1 Total Assets - Treasury TGA - NY Fed ON RRP`) in `USD_MILLIONS` (defaults to `alignment_mode="knowledge_date"` and `allow_conservative_bounds=True`). |
 
-## Data Domains
-- **U.S. Treasury Fiscal:** Daily TGA Closing Balance, Total Public Debt
-- **BLS Macro:** CPI-U, Nonfarm Payrolls, Unemployment Rate
-- **Federal Reserve:** Official FOMC Statements & Policy RSS
-- **SEC EDGAR:** Structured Form 8-K & 8-K/A Event Stream
-- **Energy & Positioning:** EIA Weekly Crude & NatGas Storage + CFTC Disaggregated Managed Money Net COT
+---
 
-## Official SDKs v0.3.1
+## Honest Coverage & Cadence Notes
 
-Use `pip install klamingo` or `npm install @klamingo/sdk`. Source code and examples: https://github.com/klamingo-dev/klamingo-sdk.
+- **Catalog:** `25` numerical series across `10` primary U.S. federal and SEC sources, plus SEC Form 8-K and Federal Reserve Board/FOMC event feeds.
+- **Explicit `time_mode`:** Always pass explicit `time_mode="source_known"` or `time_mode="platform_known"` when supplying `as_of` or `allow_conservative_bounds=true` (omitting `time_mode` returns a zero-quota validation error).
+- **Strict `source_known` Historical Vintage Archive:** `1/25` series today (`us.bea.nipa.real_gdp_qoq_saar`, backed by official BEA Advance/Second/Third release archives—e.g. Q3 2026: `3.4% -> 4.3% -> 4.3%`, `value_changed=false`).
+- **`platform_known` Coverage:** `25/25` numerical series (full captured history up to `as_of`, including historical backfills tagged `latest_revised_only`).
+- **SEC Form 8-K Polling Cadence:** Polled every **2 minutes** during active weekday hours (`06:00`–`22:00` ET). Source-to-publication and publication-to-availability intervals are reported separately; not execution-grade sub-minute latency.
 
-## Support
-Questions or dataset requests: support@klamingo.dev
+---
+
+## Attribution & Support
+
+- © Federal Reserve Bank of New York. Content from the New York Fed subject to the Terms of Use at https://www.newyorkfed.org/privacy/termsofuse.
+- Normalized datasets and derived analytics are independent Klamingo calculations and are not endorsed by any U.S. federal agency.
+- Questions or dataset requests: support@klamingo.dev
