@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "dev.klamingo/klamingo",
   "title": "Klamingo Financial & Macro Intelligence",
-  "description": "25 U.S. series, SEC/Fed feeds, 7 tools. Sandbox: 9 instant / 100 verified calls. SDK v0.3.1.",
+  "description": "25 U.S. series, SEC/Fed feeds, 7 tools. Sandbox: 9 instant / 100 verified frozen calls + 72h live trial. SDK v0.3.3.",
   "websiteUrl": "https://api.klamingo.dev",
   "repository": {
     "url": "https://github.com/klamingo-dev/klamingo-mcp",

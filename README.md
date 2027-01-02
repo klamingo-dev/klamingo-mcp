@@ -2,10 +2,10 @@
 
 Hosted **Streamable HTTP MCP server** (`https://api.klamingo.dev/mcp`, Official MCP Registry ID `dev.klamingo/klamingo`) and REST API for dual-time (`?as_of=`) U.S. government macroeconomic data, Treasury/Fed Net Liquidity, Federal Reserve policy releases, EIA weekly energy, CFTC COT positioning, and structured SEC Form 8-K events—backed by immutable SHA-256 S3 provenance.
 
-- **Live Portal & Instant Free Sandbox Key:** https://api.klamingo.dev/#sandbox (`9` instant calls/month; `100` calls/month after free Email-OTP verification at https://api.klamingo.dev/portal; discovery, `list_datasets`, and validation errors consume `0` calls)
+- **Live Portal & Instant Free Sandbox Key:** https://api.klamingo.dev/#sandbox (`9` instant calls/month; `100` calls/month after free Email-OTP verification at https://api.klamingo.dev/portal on frozen edition `sandbox-2026-12-v1`, plus a one-time `72`-hour Live Data Trial with `100` live calls; discovery, `list_datasets`, and validation errors consume `0` calls)
 - **Interactive Docs & Full LLM Manual:** https://api.klamingo.dev/docs · https://api.klamingo.dev/llms-full.txt
-- **Hosted MCP Endpoint:** `https://api.klamingo.dev/mcp` (Streamable HTTP, `7` tools)
-- **Official SDKs (`v0.3.1`):** `pip install "klamingo>=0.3.1"` · `npm install @klamingo/sdk@^0.3.1` ([klamingo-dev/klamingo-sdk](https://github.com/klamingo-dev/klamingo-sdk))
+- **Hosted MCP Endpoint & Discovery:** `https://api.klamingo.dev/mcp` (Streamable HTTP, `7` tools) · [`/.well-known/mcp.json`](https://api.klamingo.dev/.well-known/mcp.json)
+- **Official SDKs (`v0.3.3`):** `pip install "klamingo>=0.3.3"` · `npm install @klamingo/sdk@^0.3.3` ([klamingo-dev/klamingo-sdk](https://github.com/klamingo-dev/klamingo-sdk))
 - **Trading & Agent Starters:** [klamingo-dev/klamingo-trading-starters](https://github.com/klamingo-dev/klamingo-trading-starters)
 
 ---
@@ -141,7 +141,7 @@ klamingo_mcp = MCPServerStreamableHttp(
   - `us.bls.unemployment.rate_sa` (BLS Civilian Unemployment Rate, SA, percent, from `2024-01-31`, backed by official `bls.gov` Employment Situation archives—e.g. Nov 2026: `4.0%`)
   - `us.bls.cpi_u.all_items_sa` (BLS CPI-U All Items, SA, `INDEX_1982_84_100`, 2025–2026 cross-verified official `bls.gov` HTML + supplemental `cpi-u-YYYYMM.xlsx` archives, including annual February seasonal-adjustment revisions—e.g. `2025-11-30`: `325.031` → `325.063`; Oct/Nov 2026: `337.476` / `337.196`)
 - **Automatic Release-Day BLS Capture:** Monthly official `bls.gov` Employment Situation (`empsit.htm`) and CPI (`cpi.htm` + `cpi-u-YYYYMM.xlsx`) capture runs automatically alongside bulk API ingestion so new releases land as `original_release_verified=True`.
-- **`platform_known` Coverage:** `25/25` numerical series across all `10` primary federal/SEC sources; the remaining `21/25` series stay honestly tagged `latest_revised_only` until their official archive pilots ship.
+- **`platform_known` Coverage:** `25/25` numerical series across all `10` primary federal/SEC sources; exact strict `source_known` catalog split is `4` strict complete, `19` `latest_revised_only`, and `2` Treasury daily `no_source_history` series until their official archive pilots ship.
 - **SEC Form 8-K Polling Cadence:** Polled every **2 minutes** during active weekday hours (`06:00`–`22:00` ET). Source-to-publication and publication-to-availability intervals are reported separately; not execution-grade sub-minute latency.
 
 ---
